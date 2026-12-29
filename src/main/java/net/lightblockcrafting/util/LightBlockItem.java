@@ -1,11 +1,15 @@
 package net.lightblockcrafting.util;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import net.lightblockcrafting.config.Messages;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.Levelled;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.BlockDataMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
@@ -19,7 +23,14 @@ public final class LightBlockItem {
     public static final int MIN_LEVEL = 0;
     public static final int MAX_LEVEL = 15;
 
+    private static Messages messages;
+
     private LightBlockItem() {
+    }
+
+    /** Sets the texts used for the name and description of new items. */
+    public static void init(Messages texts) {
+        messages = texts;
     }
 
     public static ItemStack create(int level) {
@@ -27,17 +38,27 @@ public final class LightBlockItem {
         ItemStack item = new ItemStack(Material.LIGHT);
         ItemMeta meta = item.getItemMeta();
 
-        meta.displayName(Component.text("Light Block", NamedTextColor.AQUA)
-                .decoration(TextDecoration.ITALIC, false)
-                .append(Component.text(" [Level " + clamped + "]", NamedTextColor.GRAY)));
-        meta.lore(List.of(
-                Component.text("Light level: ", NamedTextColor.DARK_GRAY)
-                        .decoration(TextDecoration.ITALIC, false)
-                        .append(Component.text(clamped, NamedTextColor.WHITE))
-        ));
+        meta.displayName(text("item.name", clamped));
+        meta.lore(List.of(text("item.lore", clamped)));
         meta.getPersistentDataContainer().set(LightBlockKeys.ITEM_LEVEL, PersistentDataType.INTEGER, clamped);
+        // The block state makes the client draw the icon of this level instead of always level 15.
+        if (meta instanceof BlockDataMeta blockDataMeta) {
+            blockDataMeta.setBlockData(blockData(clamped));
+        }
         item.setItemMeta(meta);
         return item;
+    }
+
+    private static Component text(String key, int level) {
+        return messages.get(key, "level", level).decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
+    }
+
+    private static BlockData blockData(int level) {
+        BlockData data = Material.LIGHT.createBlockData();
+        if (data instanceof Levelled levelled) {
+            levelled.setLevel(level);
+        }
+        return data;
     }
 
     public static boolean isLightBlockItem(ItemStack item) {
@@ -53,6 +74,31 @@ public final class LightBlockItem {
         }
         Integer level = item.getItemMeta().getPersistentDataContainer().get(LightBlockKeys.ITEM_LEVEL, PersistentDataType.INTEGER);
         return level == null ? MAX_LEVEL : clamp(level);
+    }
+
+    /**
+     * Brings the light blocks in an inventory that were made by version 1.0 to the current format,
+     * so that they show the icon of their level and stack with new ones. A name given in an anvil
+     * is kept.
+     */
+    public static void upgradeAll(Inventory inventory) {
+        ItemStack[] contents = inventory.getContents();
+        for (int slot = 0; slot < contents.length; slot++) {
+            ItemStack item = contents[slot];
+            if (!isLightBlockItem(item) || !(item.getItemMeta() instanceof BlockDataMeta meta) || meta.hasBlockData()) {
+                continue;
+            }
+            int level = getLevel(item);
+            ItemStack upgraded = create(level);
+            upgraded.setAmount(item.getAmount());
+            Component name = meta.displayName();
+            if (name != null && !PlainTextComponentSerializer.plainText().serialize(name).equals("Light Block [Level " + level + "]")) {
+                ItemMeta upgradedMeta = upgraded.getItemMeta();
+                upgradedMeta.displayName(name);
+                upgraded.setItemMeta(upgradedMeta);
+            }
+            inventory.setItem(slot, upgraded);
+        }
     }
 
     public static int clamp(int level) {

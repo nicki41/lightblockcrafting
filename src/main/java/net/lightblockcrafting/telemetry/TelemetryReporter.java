@@ -43,11 +43,17 @@ public final class TelemetryReporter {
         this.plugin = plugin;
     }
 
-    public void start() {
-        if (!plugin.getConfig().getBoolean("telemetry.enabled", true)) {
-            plugin.getLogger().info("Anonymous usage statistics are disabled (telemetry.enabled: false); nothing is sent.");
-            return;
+    /** Starts or stops the heartbeat, when the plugin is enabled and after every reload of the config. */
+    public void configure(boolean enabled) {
+        if (!enabled) {
+            stop();
+            plugin.getLogger().info("Anonymous usage statistics are disabled; nothing is sent.");
+        } else if (task == null) {
+            start();
         }
+    }
+
+    private void start() {
         installationId = loadOrCreateInstallationId();
         scheduleNext(INITIAL_DELAY_TICKS + jitterTicks(INITIAL_DELAY_TICKS));
         plugin.getLogger().info("Anonymous usage statistics enabled: a heartbeat is sent to " + ENDPOINT
@@ -67,10 +73,8 @@ public final class TelemetryReporter {
 
     /** Runs on the main thread: reads player counts here, sends in the background. */
     private void tick() {
-        if (plugin.getConfig().getBoolean("telemetry.enabled", true)) {
-            String json = buildPayload(Bukkit.getOnlinePlayers().size(), Bukkit.getMaxPlayers());
-            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> send(json));
-        }
+        String json = buildPayload(Bukkit.getOnlinePlayers().size(), Bukkit.getMaxPlayers());
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> send(json));
         scheduleNext(INTERVAL_TICKS + jitterTicks(INTERVAL_TICKS));
     }
 
@@ -99,12 +103,11 @@ public final class TelemetryReporter {
 
     /** No JSON library is bundled with this plugin, so the fixed, small payload is built by hand. */
     private String buildPayload(int online, int max) {
-        String minecraftVersion = Bukkit.getBukkitVersion().split("-")[0];
         return "{"
                 + field("pluginId", PLUGIN_ID) + ","
                 + field("installationId", installationId) + ","
                 + field("pluginVersion", plugin.getDescription().getVersion()) + ","
-                + field("minecraftVersion", minecraftVersion) + ","
+                + field("minecraftVersion", Bukkit.getMinecraftVersion()) + ","
                 + "\"javaMajorVersion\":" + Runtime.version().feature() + ","
                 + "\"onlinePlayers\":" + online + ","
                 + "\"maxPlayers\":" + max
