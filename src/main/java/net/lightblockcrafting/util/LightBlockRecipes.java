@@ -3,6 +3,7 @@ package net.lightblockcrafting.util;
 import net.lightblockcrafting.config.PluginSettings;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Server;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapelessRecipe;
 import org.bukkit.plugin.Plugin;
@@ -54,6 +55,21 @@ public final class LightBlockRecipes {
     public static void unregisterAll(Plugin plugin) {
         for (int level = 1; level <= LightBlockItem.MAX_LEVEL; level++) {
             plugin.getServer().removeRecipe(key(plugin, level));
+        }
+    }
+
+    /**
+     * Sends the registered recipes to everyone who is online. Otherwise their recipe books keep the
+     * old ones until they join again. The API for it is newer than the oldest supported version:
+     * before Minecraft 1.20.1 nothing happens here.
+     */
+    public static void sendToPlayers(Server server) {
+        try {
+            server.getClass().getMethod("updateRecipes").invoke(server);
+        } catch (NoSuchMethodException ignored) {
+            // An older server.
+        } catch (ReflectiveOperationException exception) {
+            server.getLogger().warning("[LightBlockCrafting] Could not send the recipes to the players: " + exception);
         }
     }
 

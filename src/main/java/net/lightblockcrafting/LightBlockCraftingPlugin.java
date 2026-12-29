@@ -77,6 +77,7 @@ public final class LightBlockCraftingPlugin extends JavaPlugin {
         LightBlockMarker.init(this, messages, settings.numberVisibility());
         placeBreakListener.configure(messages, settings.maxPerChunk());
         List<NamespacedKey> recipeKeys = LightBlockRecipes.registerAll(this, settings);
+        LightBlockRecipes.sendToPlayers(getServer());
         recipeListener.setRecipes(recipeKeys, settings.unlockRecipes());
         visibilityListener.refreshAll();
         chunkGuardListener.checkLoadedChunks();
@@ -99,6 +100,9 @@ public final class LightBlockCraftingPlugin extends JavaPlugin {
             telemetry.stop();
         }
         LightBlockRecipes.unregisterAll(this);
+        if (!getServer().isStopping()) {
+            LightBlockRecipes.sendToPlayers(getServer());
+        }
         LightBlockMarker.unregisterAll();
     }
 }
