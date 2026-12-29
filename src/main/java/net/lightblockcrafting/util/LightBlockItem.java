@@ -78,8 +78,7 @@ public final class LightBlockItem {
 
     /**
      * Brings the light blocks in an inventory that were made by version 1.0 to the current format,
-     * so that they show the icon of their level and stack with new ones. A name given in an anvil
-     * is kept.
+     * so that they show the icon of their level and stack with new ones.
      */
     public static void upgradeAll(Inventory inventory) {
         ItemStack[] contents = inventory.getContents();
@@ -89,16 +88,30 @@ public final class LightBlockItem {
                 continue;
             }
             int level = getLevel(item);
-            ItemStack upgraded = create(level);
-            upgraded.setAmount(item.getAmount());
-            Component name = meta.displayName();
-            if (name != null && !PlainTextComponentSerializer.plainText().serialize(name).equals("Light Block [Level " + level + "]")) {
-                ItemMeta upgradedMeta = upgraded.getItemMeta();
-                upgradedMeta.displayName(name);
-                upgraded.setItemMeta(upgradedMeta);
-            }
-            inventory.setItem(slot, upgraded);
+            upgrade(meta, level, blockData(level));
+            item.setItemMeta(meta);
+            inventory.setItem(slot, item);
         }
+    }
+
+    /**
+     * Adds the block state and replaces the name and description that version 1.0 gave its items.
+     * Everything else belongs to the player or other plugins: names given in an anvil, other
+     * descriptions, enchantments and stored data.
+     */
+    static void upgrade(BlockDataMeta meta, int level, BlockData blockData) {
+        meta.setBlockData(blockData);
+        if (hasText(meta.displayName(), "Light Block [Level " + level + "]")) {
+            meta.displayName(text("item.name", level));
+        }
+        List<Component> lore = meta.lore();
+        if (lore != null && lore.size() == 1 && hasText(lore.get(0), "Light level: " + level)) {
+            meta.lore(List.of(text("item.lore", level)));
+        }
+    }
+
+    private static boolean hasText(Component component, String text) {
+        return component != null && PlainTextComponentSerializer.plainText().serialize(component).equals(text);
     }
 
     public static int clamp(int level) {
