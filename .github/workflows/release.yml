@@ -46,11 +46,14 @@ jobs:
         with:
           ref: ${{ steps.tag.outputs.name }}
 
-      - name: Set up JDK 17
+      # 25 runs the binary compatibility check, 17 (the default) everything else.
+      - name: Set up JDK 25 and 17
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 17
+          java-version: |
+            25
+            17
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
@@ -101,10 +104,18 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${{ steps.version.outputs.version }}"
+          # The CHANGELOG section of this version, followed by the generated
+          # list of commits and pull requests.
+          awk -v version="## [${VERSION}]" '
+            index($0, version) == 1 { collecting = 1; next }
+            collecting && /^## / { exit }
+            collecting { print }
+          ' CHANGELOG.md > release-notes.md
           gh release create "${{ steps.tag.outputs.name }}" \
             "${{ steps.artifact.outputs.jar }}" \
             "${{ steps.artifact.outputs.checksum }}" \
             --title "LightBlockCrafting ${VERSION}" \
+            --notes-file release-notes.md \
             --generate-notes
           {
             echo "body<<GH_RELEASE_BODY_EOF"
@@ -132,8 +143,8 @@ jobs:
           loaders: |
             paper
             purpur
-          # Documented, deliberate claim (see MODRINTH.md): the plugin only
-          # relies on Bukkit/Paper APIs stable since 1.19.4.
-          game-versions: ">=1.19.4 <=26.2"
+          # Compiled against 1.19.4; the binaryCompatibility task of the build
+          # checks the jar against the API of the newest version listed here.
+          game-versions: ">=1.19.4 <=26.3"
           java: 17
           fail-mode: warn

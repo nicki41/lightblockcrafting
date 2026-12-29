@@ -1,9 +1,41 @@
+# LightBlockCrafting configuration. Apply changes with /lightblock reload.
+
+# Language of all texts, including the item name: en or de. The texts themselves are in the
+# lang folder. For another language, copy lang/en.yml to lang/<name>.yml, translate it and
+# enter <name> here.
+language: en
+
+crafting:
+  # false switches the recipes off. Light blocks are then only available with /lightblock give.
+  enabled: true
+  # Every recipe is 1x base ingredient plus 1-8x glowstone dust (level 1-8) or 2-8x glowstone
+  # (level 9-15). All three ingredients can be replaced with any other item.
+  base-ingredient: GLASS
+  low-level-ingredient: GLOWSTONE_DUST
+  high-level-ingredient: GLOWSTONE
+  # How many light blocks one craft gives (1-64).
+  result-amount: 1
+  # Show the recipes in every player's recipe book from the start.
+  unlock-recipes: true
+
+level-number:
+  # Who sees the floating level number of a light block.
+  # holding: players who hold a light block, and players who switched the numbers on for
+  #          themselves with /lightblock numbers.
+  # always:  everyone, all the time.
+  # never:   nobody.
+  show: holding
+
+limits:
+  # The most light blocks a player can place in one chunk. 0 means no limit. Players with the
+  # permission lightblockcrafting.bypass-limit are not limited.
+  max-per-chunk: 0
+
 # Anonymous usage statistics: plugin id, a random installation id, plugin/
 # Minecraft/Java versions, and online/max player counts - nothing that
 # identifies this server. Sent to the official nicki41-telemetry instance,
 # which is fixed and not configurable here.
 telemetry:
   # false switches statistics off completely - no request of any kind is
-  # made, no installation id is generated. Read again on every heartbeat,
-  # so a restart is only needed to turn it back on, not off.
+  # made, no installation id is generated.
   enabled: true

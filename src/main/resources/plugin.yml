@@ -4,14 +4,24 @@ main: net.lightblockcrafting.LightBlockCraftingPlugin
 api-version: '1.19'
 author: nlckl
 description: Craftable, visible light blocks in 15 brightness levels - vanilla- and survival-friendly.
+website: https://github.com/nicki41/lightblockcrafting
 
 commands:
   lightblock:
-    description: Admin command for light blocks.
-    usage: /lightblock give <level> [player]
-    permission: lightblockcrafting.admin
+    description: Give light blocks, show their levels, repair them, reload the plugin.
+    usage: /lightblock <give|numbers|repair|reload>
+    aliases: [lightblocks]
 
 permissions:
+  lightblockcrafting.craft:
+    description: Allows crafting light blocks.
+    default: true
+  lightblockcrafting.numbers:
+    description: Allows switching the level numbers on without holding a light block (/lightblock numbers).
+    default: true
+  lightblockcrafting.bypass-limit:
+    description: Allows placing more light blocks per chunk than limits.max-per-chunk.
+    default: op
   lightblockcrafting.admin:
-    description: Allows giving light blocks via command.
+    description: Allows /lightblock give, repair and reload.
     default: op

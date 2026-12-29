@@ -1,0 +1,38 @@
+# LightBlockCrafting-Texte (Deutsch). Formatierung: https://docs.advntr.dev/minimessage/format.html
+# Diese Datei wird mit "language: de" in der config.yml ausgewählt, Änderungen gelten nach /lightblock reload.
+
+item:
+  # Name und Beschreibung neuer Lichtblöcke. Vorhandene Items behalten den Text, mit dem sie erstellt wurden.
+  name: "<aqua>Lichtblock</aqua> <gray>[Stufe <level>]</gray>"
+  lore: "<dark_gray>Lichtstärke: <white><level></white></dark_gray>"
+
+# Die schwebende Zahl an einem platzierten Lichtblock.
+number: "<yellow><level></yellow>"
+
+# Erscheint über der Schnellzugriffsleiste, wenn ein Spieler einen Lichtblock rechtsklickt.
+level-info: "<gray>Lichtblock - Stufe <aqua><level></aqua></gray>"
+
+numbers:
+  shown: "<green>Du siehst jetzt die Stufe aller Lichtblöcke, auch ohne einen in der Hand zu halten.</green>"
+  hidden: "<green>Du siehst die Stufe von Lichtblöcken jetzt nur noch, wenn du einen in der Hand hältst.</green>"
+  disabled: "<red>Die Zahlen an Lichtblöcken sind auf diesem Server ausgeschaltet.</red>"
+  always: "<gray>Die Zahlen an Lichtblöcken sind auf diesem Server immer sichtbar.</gray>"
+
+limit-reached: "<red>In diesem Chunk stehen schon <limit> Lichtblöcke, mehr sind hier nicht erlaubt.</red>"
+
+command:
+  help-give: "<gray>/lightblock give \\<Stufe 0-15> [Spieler] [Anzahl]</gray> - Lichtblöcke geben"
+  help-numbers: "<gray>/lightblock numbers</gray> - Zahlen an Lichtblöcken für dich immer anzeigen oder ausblenden"
+  help-repair: "<gray>/lightblock repair [Radius]</gray> - alle Lichtblöcke um dich herum wieder sichtbar und abbaubar machen"
+  help-reload: "<gray>/lightblock reload</gray> - config.yml und Texte neu laden"
+  no-permission: "<red>Dafür hast du keine Berechtigung.</red>"
+  players-only: "<red>Diesen Befehl können nur Spieler benutzen.</red>"
+  invalid-level: "<red>Die Stufe muss eine Zahl zwischen 0 und 15 sein.</red>"
+  invalid-amount: "<red>Die Anzahl muss eine Zahl zwischen 1 und <max> sein.</red>"
+  invalid-radius: "<red>Der Radius muss eine Zahl zwischen 1 und <max> sein.</red>"
+  specify-player: "<red>Bitte gib einen Spieler an.</red>"
+  player-not-found: "<red>Spieler nicht gefunden: <player></red>"
+  given: "<green><amount>x Lichtblock (Stufe <level>) an <player> gegeben.</green>"
+  dropped: "<yellow>Das Inventar von <player> war voll, <amount> Lichtblöcke liegen auf dem Boden.</yellow>"
+  repaired: "<green><found> Lichtblöcke geprüft, <repaired> repariert.</green>"
+  reloaded: "<green>LightBlockCrafting neu geladen.</green>"

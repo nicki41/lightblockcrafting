@@ -1,0 +1,38 @@
+# LightBlockCrafting texts (English). Formatting: https://docs.advntr.dev/minimessage/format.html
+# Select this file with "language: en" in config.yml, apply changes with /lightblock reload.
+
+item:
+  # Name and description of new light blocks. Existing items keep the text they were made with.
+  name: "<aqua>Light Block</aqua> <gray>[Level <level>]</gray>"
+  lore: "<dark_gray>Light level: <white><level></white></dark_gray>"
+
+# The floating number at a placed light block.
+number: "<yellow><level></yellow>"
+
+# Shown above the hotbar when a player right-clicks a light block.
+level-info: "<gray>Light Block - Level <aqua><level></aqua></gray>"
+
+numbers:
+  shown: "<green>You now see the level of all light blocks, even without holding one.</green>"
+  hidden: "<green>You now only see the level of light blocks while holding one.</green>"
+  disabled: "<red>The level numbers are switched off on this server.</red>"
+  always: "<gray>The level numbers are always visible on this server.</gray>"
+
+limit-reached: "<red>This chunk already has <limit> light blocks, no more can be placed here.</red>"
+
+command:
+  help-give: "<gray>/lightblock give \\<level 0-15> [player] [amount]</gray> - give light blocks"
+  help-numbers: "<gray>/lightblock numbers</gray> - always show or hide the level numbers for you"
+  help-repair: "<gray>/lightblock repair [radius]</gray> - make all light blocks around you visible and breakable again"
+  help-reload: "<gray>/lightblock reload</gray> - reload config.yml and the texts"
+  no-permission: "<red>You do not have permission to do that.</red>"
+  players-only: "<red>Only players can use this command.</red>"
+  invalid-level: "<red>The level must be a number between 0 and 15.</red>"
+  invalid-amount: "<red>The amount must be a number between 1 and <max>.</red>"
+  invalid-radius: "<red>The radius must be a number between 1 and <max>.</red>"
+  specify-player: "<red>Please specify a player.</red>"
+  player-not-found: "<red>Player not found: <player></red>"
+  given: "<green>Gave <amount>x light block (level <level>) to <player>.</green>"
+  dropped: "<yellow>The inventory of <player> was full, <amount> light blocks were dropped on the ground.</yellow>"
+  repaired: "<green>Checked <found> light blocks, repaired <repaired>.</green>"
+  reloaded: "<green>LightBlockCrafting reloaded.</green>"
