@@ -15,7 +15,8 @@ broken.
   it on and off for themselves.
 - `/lightblock repair [radius]`: makes light blocks around you visible and breakable that lost their
   click area, or were placed by WorldEdit or in creative mode.
-- `/lightblock reload`, and an amount for `/lightblock give`.
+- `/lightblock reload`, and an amount for `/lightblock give`. Before Minecraft 1.20.1, players see
+  changed recipes in their recipe book after they have joined again.
 - German, and language files for every text including the item name (`language` in the `config.yml`).
 - Configurable recipes: ingredients, light blocks per craft, unlocking in the recipe book, or no
   recipes at all.
@@ -25,7 +26,8 @@ broken.
 - Permissions `lightblockcrafting.craft`, `lightblockcrafting.numbers` (both for everyone) and
   `lightblockcrafting.bypass-limit`.
 - Light block items show the icon of their level instead of always level 15. Existing items are
-  updated when a player joins or opens a container.
+  updated when a player joins or opens a container; their own names, descriptions, enchantments and
+  data of other plugins stay.
 - Support for Minecraft 26.3.
 
 ### Fixed
@@ -42,4 +44,5 @@ broken.
 - `/lightblock give` lost the items if the inventory was full. They are dropped at the player now.
 - Breaking a light block in water removed the water.
 - Reloading the plugin with a plugin manager failed because of duplicate recipes.
-- A `config.yml` with a syntax error is reported and no longer switches the usage statistics on.
+- A `config.yml` that has a syntax error or can't be read is reported and no longer switches the usage
+  statistics on.
