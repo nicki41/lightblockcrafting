@@ -30,8 +30,8 @@ broken.
 
 ### Fixed
 
-- Light blocks placed at height 64 (sea level) or 4 could not be broken, and lost their marker after
-  a restart.
+- Light blocks placed at height 64 (sea level) or 4 could not be broken, and lost their click area
+  after a restart.
 - Breaking a light block also removed the click areas of the light blocks next to it, which could
   then no longer be broken.
 - Players holding a light block could not break light blocks in survival mode.
@@ -40,8 +40,6 @@ broken.
 - Placing another block, lava, or falling sand into a light block destroyed it. It drops now, and its
   marker goes with it.
 - `/lightblock give` lost the items if the inventory was full. They are dropped at the player now.
-- After a restart or `/reload`, the level numbers in the spawn area stayed hidden.
-- After changing the world, the level numbers did not match what the player was holding.
 - Breaking a light block in water removed the water.
 - Reloading the plugin with a plugin manager failed because of duplicate recipes.
 - A `config.yml` with a syntax error is reported and no longer switches the usage statistics on.

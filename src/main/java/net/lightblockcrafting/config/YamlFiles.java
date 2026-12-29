@@ -11,7 +11,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -20,6 +22,12 @@ import java.util.function.Consumer;
  * updates the plugin gets new options, with their comments, in its existing files.
  */
 public final class YamlFiles {
+
+    /**
+     * The files read from the plugin jar. Plugin managers can disable and enable the plugin again,
+     * and the server closes its jar in between.
+     */
+    private static final Map<String, String> BUNDLED_TEXTS = new HashMap<>();
 
     private YamlFiles() {
     }
@@ -88,6 +96,10 @@ public final class YamlFiles {
 
     /** The content of a file in the plugin jar. */
     public static String bundledText(Plugin plugin, String name) {
+        return BUNDLED_TEXTS.computeIfAbsent(name, key -> read(plugin, key));
+    }
+
+    private static String read(Plugin plugin, String name) {
         try (InputStream resource = plugin.getResource(name)) {
             if (resource == null) {
                 throw new IllegalStateException(name + " is missing in the plugin jar");
